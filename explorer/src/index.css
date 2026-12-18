@@ -1,0 +1,321 @@
+/* Same tokens as frontend/src/index.css, with a wide feed instead of a phone column. */
+
+:root {
+  --bg: #f4f5f3;
+  --surface: #ffffff;
+  --raised: #eceeea;
+  --ink: #14181a;
+  --muted: #5b625d;
+  --faint: #7d857f;
+  --line: #dfe3dd;
+  --accent: #0d6455;
+  --accent-bg: #e8f3ee;
+  --accent-ink: #ffffff;
+  --danger: #8c2f22;
+  --danger-bg: #fdf2f0;
+  --pending: #6b5316;
+  --pending-bg: #fdf6e6;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101413;
+    --surface: #181d1c;
+    --raised: #1f2523;
+    --ink: #e7ebe8;
+    --muted: #9aa39d;
+    --faint: #7f8a84;
+    --line: #2a312f;
+    --accent: #4fb39b;
+    --accent-bg: #13281f;
+    --accent-ink: #06201a;
+    --danger: #f0a094;
+    --danger-bg: #2a1917;
+    --pending: #e4cf94;
+    --pending-bg: #2a2416;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+code, .mono {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.app {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.header h1 {
+  font-size: 1.15rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-line {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--faint);
+  flex: none;
+}
+.dot.live { background: var(--accent); }
+.dot.error { background: var(--danger); }
+
+button.pill {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button.pill:hover { border-color: var(--accent); }
+button.pill:disabled { opacity: 0.5; cursor: default; }
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--muted);
+}
+.badge.ok { background: var(--accent-bg); color: var(--accent); }
+.badge.fail { background: var(--danger-bg); color: var(--danger); }
+.badge.pending { background: var(--pending-bg); color: var(--pending); }
+
+.meta {
+  font-size: 0.76rem;
+  color: var(--faint);
+}
+
+.card-body {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  font-size: 0.84rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.field .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.field .value {
+  word-break: break-all;
+}
+
+.raw-toggle {
+  margin-top: 0.6rem;
+}
+
+.raw-toggle summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.raw-grid {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.4rem 1.5rem;
+  font-size: 0.76rem;
+}
+
+.raw-grid .value {
+  word-break: break-all;
+  color: var(--muted);
+}
+
+.raw-grid .value summary {
+  cursor: pointer;
+}
+
+.decoded-call {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--raised);
+}
+
+.decoded-call-name {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.decoded-call-name .param-count {
+  font-weight: 400;
+  color: var(--faint);
+  margin-left: 0.4rem;
+}
+
+.decoded-call .raw-grid {
+  margin-top: 0.6rem;
+}
+
+.decoded-call .field .label em {
+  font-style: normal;
+  color: var(--faint);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.registry-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--raised);
+  font-size: 0.82rem;
+}
+
+.registry-row.nested {
+  border: none;
+  padding: 0.4rem 0;
+  background: transparent;
+  border-top: 1px dashed var(--line);
+  border-radius: 0;
+}
+
+.registry-row .name {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nested-list {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.nested-list:has(.registry-row) {
+  gap: 0;
+}
+
+/* A UserOperation nested inside the handleOps transaction that carried it. */
+.sub-card {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--raised);
+}
+
+.hex-dump {
+  margin: 0.3rem 0 0;
+  padding: 0.6rem 0.7rem;
+  background: var(--raised);
+  border-radius: 0.4rem;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 16rem;
+  overflow-y: auto;
+  color: var(--muted);
+}
+
+.error-banner {
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}

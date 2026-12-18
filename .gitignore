@@ -1,0 +1,36 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Noir build output
+eudi_zkp/target/
+
+# Deployment records are per-chain and worth keeping; drop the local one.
+blockchain/deployments/31337.json
+
+# Vite build output
+frontend/dist/
+explorer/dist/
+
+# Pasted wallet presentations, for register-issuer
+presentation.txt
+
+# Development relying-party signing key for the DC API path.
+frontend/.dev-rp-key.json
+frontend/.dev-rp-ca.pem
+
+# Captured circuit inputs, for replaying a failing run. Holds disclosed PID
+# attributes in the clear.
+circuit-inputs.json
+
+# Benchmark output: CSVs, device traces and logcat excerpts. Written by each run,
+# and may hold device details or unrelated phone data.
+benchmark/results/
+
+# Legacy local keys, kept ignored so they are never committed.
+.authority-key.json
+frontend/.wallet-test.json
+
+# Node URL cached by scripts/dev-stack.mjs.
+blockchain/.dev-stack-node-url

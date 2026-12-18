@@ -1,0 +1,33 @@
+{
+  "name": "zk-eudi-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An EVM wallet whose transfers the holder's EUDI wallet signs: PID presentation -> Noir SNARK -> ERC-4337 v0.8 smart account.",
+  "workspaces": [
+    "packages/*",
+    "blockchain",
+    "frontend",
+    "explorer"
+  ],
+  "scripts": {
+    "circuit:compile": "cd eudi_zkp && nargo compile",
+    "circuit:verifier": "npm run gen:verifier --workspace @zk-eudi/blockchain",
+    "contracts:build": "npm run build --workspace @zk-eudi/blockchain",
+    "dev:node": "node scripts/dev-node.mjs",
+    "dev:stack": "node scripts/dev-stack.mjs",
+    "dev:stack:no-bundler": "node scripts/dev-stack.mjs --no-bundler",
+    "dev:stack:stop": "node scripts/dev-stack-stop.mjs",
+    "test": "npm run test --workspace @zk-eudi/blockchain && npm run test --workspace @zk-eudi/frontend",
+    "chain": "npm run node --workspace @zk-eudi/blockchain",
+    "deploy:local": "npm run deploy --workspace @zk-eudi/blockchain",
+    "register:issuer": "npm run register:issuer --workspace @zk-eudi/blockchain",
+    "deploy:sepolia": "npm run deploy:sepolia --workspace @zk-eudi/blockchain",
+    "dev": "npm run dev --workspace @zk-eudi/frontend",
+    "explorer": "npm run dev --workspace @zk-eudi/explorer",
+    "typecheck": "npm run typecheck --workspace @zk-eudi/blockchain && npm run typecheck --workspace @zk-eudi/frontend && npm run typecheck --workspace @zk-eudi/explorer"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

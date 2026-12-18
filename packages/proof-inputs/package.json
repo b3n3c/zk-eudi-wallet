@@ -1,0 +1,19 @@
+{
+  "name": "@zk-eudi/proof-inputs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The one definition of the circuit's public inputs and nullifier, shared by the prover, the tests and the contract.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.0.0",
+    "@noble/hashes": "^1.8.0"
+  }
+}

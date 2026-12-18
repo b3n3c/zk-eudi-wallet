@@ -1,0 +1,36 @@
+{
+  "name": "@zk-eudi/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backendless browser client: EUDI wallet -> Noir WASM prover -> ERC-4337 bundler.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.0.0",
+    "@noble/hashes": "^1.8.0",
+    "@noir-lang/noir_js": "1.0.0-beta.26",
+    "@zk-eudi/proof-inputs": "*",
+    "jose": "^6.2.10",
+    "permissionless": "^0.4.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "viem": "^2.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.14",
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^4.1.11"
+  }
+}
